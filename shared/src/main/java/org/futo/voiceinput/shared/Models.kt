@@ -23,6 +23,25 @@ val WhisperMultiCapabilities = ModelCapabilities(
     isWhisper = true,
 )
 
+// Moondream Parakeet Ultra (post-trained parakeet-tdt-0.6b-v3): 25 European
+// languages with automatic detection; the GGUF language hint is accepted by
+// transcribe.cpp but does not change the output. Offline (non-streaming) TDT.
+val ParakeetUltraCapabilities = ModelCapabilities(
+    supportedLanguages = setOf(
+        Language.Bulgarian, Language.Croatian, Language.Czech, Language.Danish,
+        Language.Dutch, Language.English, Language.Estonian, Language.Finnish,
+        Language.French, Language.German, Language.Greek, Language.Hungarian,
+        Language.Italian, Language.Latvian, Language.Lithuanian, Language.Maltese,
+        Language.Polish, Language.Portuguese, Language.Romanian, Language.Russian,
+        Language.Slovak, Language.Slovenian, Language.Spanish, Language.Swedish,
+        Language.Ukrainian,
+    ),
+    supportsLanguageDetection = true,
+    supportsPersonalDict = false,
+    supportsStreaming = false,
+    paramCount = 627,
+)
+
 val Asr4AllCapabilities = ModelCapabilities(
     supportedLanguages = setOf(Language.English),
     supportsLanguageDetection = false,
@@ -202,6 +221,22 @@ val ALL_MODELS: List<ModelLoader> = listOf(
         caps = WhisperMultiCapabilities.copy(paramCount = 244),
     ),
     Nemotron600M,
+    ModelDownloadable(
+        id = "parakeet-ultra",
+        name = R.string.parakeet_ultra_name,
+        ggmlFile = "parakeet-ultra-Q8_0.gguf",
+        checksum = "007a59761e9258779f189df396b50d12b83bb5b79e66df4b955c230d2f2a0a59",
+        caps = ParakeetUltraCapabilities,
+        downloadUrl = "https://huggingface.co/handy-computer/parakeet-ultra-gguf/resolve/main/parakeet-ultra-Q8_0.gguf",
+    ),
+    ModelDownloadable(
+        id = "parakeet-ultra-q4",
+        name = R.string.parakeet_ultra_q4_name,
+        ggmlFile = "parakeet-ultra-Q4_K_M.gguf",
+        checksum = "c69b7a5f9071a7afd8a1818ef7ae542c386c4b01ed0cac380c19a99947646bf9",
+        caps = ParakeetUltraCapabilities,
+        downloadUrl = "https://huggingface.co/handy-computer/parakeet-ultra-gguf/resolve/main/parakeet-ultra-Q4_K_M.gguf",
+    ),
 
     // Spanish
     ModelDownloadable(
@@ -227,6 +262,7 @@ val DefaultModelsByLanguage = mapOf(
     null to "whisper-multi-base",
     Language.English to "asr4all-m",
     Language.Spanish to "asr4all-m-spanish",
+    Language.Ukrainian to "parakeet-ultra",
     // could replace unrecommended languages with overrides here for japanese chinese korean etc
 )
 

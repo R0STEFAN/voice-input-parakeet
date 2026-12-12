@@ -129,6 +129,8 @@ data class ModelDownloadable(
     val ggmlFile: String,
     val checksum: String,
     override val caps: ModelCapabilities,
+    /// Full URL to download [ggmlFile] from; null uses the default FUTO model mirror
+    val downloadUrl: String? = null,
     /// Old model filenames that can still run (deleted after upgrade)
     val backwardsCompatFiles: List<String> = emptyList(),
     /// Old model filenames that can no longer run (deleted after upgrade)

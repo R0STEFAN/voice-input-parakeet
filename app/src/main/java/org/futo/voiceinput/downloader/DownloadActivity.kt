@@ -43,6 +43,8 @@ import okhttp3.Response
 import okhttp3.internal.closeQuietly
 import org.futo.voiceinput.CrashLoggingApplication
 import org.futo.voiceinput.R
+import org.futo.voiceinput.shared.ALL_MODELS
+import org.futo.voiceinput.shared.types.ModelDownloadable
 import org.futo.voiceinput.fileNeedsDownloading
 import org.futo.voiceinput.settings.ScreenTitle
 import org.futo.voiceinput.settings.SettingsRootList
@@ -356,10 +358,16 @@ class DownloadActivity : ComponentActivity() {
 
         updateContent()
 
+        // Models may override their download source (e.g. Parakeet Ultra is
+        // published on Hugging Face, not on the FUTO mirror)
+        val downloadUrlOverrides = ALL_MODELS.filterIsInstance<ModelDownloadable>()
+            .mapNotNull { model -> model.downloadUrl?.let { model.ggmlFile to it } }
+            .toMap()
+
         modelsToDownload.addAll(models.filter { this.fileNeedsDownloading(it) }.map {
             ModelInfo(
                 name = it,
-                url = "https://dl.voiceinput.futo.org/VoiceInput/${it}",
+                url = downloadUrlOverrides[it] ?: "https://dl.voiceinput.futo.org/VoiceInput/${it}",
             )
         })
 

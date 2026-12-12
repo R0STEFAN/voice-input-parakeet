@@ -53,6 +53,12 @@ jobs:
       - name: Make Gradle executable
         run: chmod +x ./gradlew
 
+      # app/build.gradle derives versionCode from `git rev-list --count master`,
+      # but actions/checkout leaves a detached HEAD with no local master branch.
+      # It accepts a VERSION_CODE env override, so provide the HEAD count.
+      - name: Compute Version Code
+        run: echo "VERSION_CODE=$(git rev-list --count HEAD)" >> "$GITHUB_ENV"
+
       - name: Build Standalone Release APK
         run: ./gradlew :app:assembleStandaloneRelease --console=plain
 

@@ -108,7 +108,7 @@ val LEGACY_MULTILINGUAL_MODEL_INDEX = SettingsKey(intPreferencesKey("multilingua
 
 val MODEL_OPTIONS = SettingsKey(stringSetPreferencesKey("model_options_v2.5"), setOf())
 
-val LANGUAGE_TOGGLES = SettingsKey(stringSetPreferencesKey("enabled_languages"), setOf("en"))
+val LANGUAGE_TOGGLES = SettingsKey(stringSetPreferencesKey("enabled_languages"), setOf("en", "uk"))
 
 val IS_ALREADY_PAID = SettingsKey(booleanPreferencesKey("already_paid"), false)
 val IS_PAYMENT_PENDING = SettingsKey(booleanPreferencesKey("payment_pending"), false)

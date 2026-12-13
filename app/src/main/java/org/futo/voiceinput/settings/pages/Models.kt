@@ -104,7 +104,15 @@ fun ModelsScreen(
 
     val multilingualShouldBeShown = remember(languages, models) {
         val languagesWithModelsSet = models.keys.filterNotNull().toSet()
-        languages.any { getLanguageFromWhisperString(it) !in languagesWithModelsSet }
+        // Also show when an enabled language is served by a multilingual model
+        // (e.g. Ukrainian defaults to Parakeet Ultra): without this the
+        // multilingual section - the only place those models can be chosen
+        // or downloaded - was hidden and the page appeared empty.
+        languages.any { lang ->
+            val language = getLanguageFromWhisperString(lang)
+            language !in languagesWithModelsSet ||
+                (models[language]?.caps?.supportedLanguages?.size ?: 0) > 1
+        }
     }
 
     val personalDict = useDataStore(PERSONAL_DICTIONARY)
